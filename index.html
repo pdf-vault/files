@@ -4,42 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>مكتبة المستندات | برنامج بحران</title>
-    <!-- خطوط عربية كوفية وهندسية مطابقة لطراز الشعار -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@500;600;700;800;900&family=Reem+Kufi:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- أيقونات Font Awesome 6 -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <style>
-      
-      /* ==========================================================================
-         الهوية البصرية لشعار بحران
-         ========================================================================== */
       :root {
-        --brand-clay: #BA5424;          /* لون الطمي المحروق المأخوذ من الشعار */
-        --brand-clay-dark: #9A3F15;     /* درجة داكنة للتفاعل */
-        --brand-clay-soft: #F9F2EB;     /* خلفية هادئة ناعمة */
-        --brand-clay-border: #E8D3C1;   /* حدود ترابية خفيفة */
+        --brand-clay: #BA5424;
+        --brand-clay-dark: #9A3F15;
+        --brand-clay-soft: #F9F2EB;
+        --brand-clay-border: #E8D3C1;
 
-        --bg-canvas: #F7F2EC;           /* لون الورق التوثيقي الدافئ */
+        --bg-canvas: #F7F2EC;
         --bg-gradient: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F7F2EC 75%);
         --surface-card: #FFFFFF;
         --border-card: #EADBCE;
         --border-card-hover: #D4B294;
 
-        --text-heading: #231610;        /* لون بني داكن فحمي */
-        --text-body: #4A3A31;           /* لون القراءة المريح */
-        --text-muted: #847266;          /* تفاصيل ثانوية */
+        --text-heading: #231610;
+        --text-body: #4A3A31;
+        --text-muted: #847266;
 
         --shadow-card: 0 4px 18px rgba(35, 22, 16, 0.05), 0 1px 3px rgba(186, 84, 36, 0.04);
         --shadow-hover: 0 16px 32px -8px rgba(60, 30, 15, 0.12), 0 4px 12px rgba(186, 84, 36, 0.1);
-        --radius-box: 14px;             /* زوايا هندسية مستوحاة من زوايا الخط الحاد */
+        --radius-box: 14px;
         --radius-btn: 10px;
         --transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
@@ -71,15 +65,11 @@
         margin: 0 auto;
       }
 
-      /* ==========================================================================
-         ترويسة الشعار النصي الفاخر (بدون صور)
-         ========================================================================== */
       .brand-header {
         text-align: center;
         margin-bottom: 3.25rem;
       }
 
-      /* لوحة الشعار النصي بنمط الخط الكوفي */
       .brand-hero-plate {
         display: inline-flex;
         flex-direction: column;
@@ -101,7 +91,6 @@
         border-color: var(--brand-clay);
       }
 
-      /* كلمة "بحران" نصية بالكامل بخط كوفي عريض متناسق مع الشعار */
       .brand-wordmark {
         font-family: 'Alexandria', 'Noto Kufi Arabic', 'Reem Kufi', sans-serif;
         font-size: 3.8rem;
@@ -122,7 +111,6 @@
         opacity: 0.85;
       }
 
-      /* عنوان ووصف الصفحة */
       .archive-title {
         font-size: 2.1rem;
         font-weight: 800;
@@ -139,7 +127,6 @@
         margin-bottom: 1.5rem;
       }
 
-      /* فاصل هندسي بنقطة المعين (Diamond) كمعينات الخط العربي */
       .archive-ornament {
         display: flex;
         align-items: center;
@@ -163,9 +150,6 @@
         border-radius: 1px;
       }
 
-      /* ==========================================================================
-         قائمة بطاقات المستندات التوثيقية
-         ========================================================================== */
       .dossier-list {
         display: flex;
         flex-direction: column;
@@ -187,7 +171,6 @@
         overflow: hidden;
       }
 
-      /* شريط جانبي دقيق بلون الشعار */
       .dossier-card::before {
         content: '';
         position: absolute;
@@ -217,7 +200,6 @@
         min-width: 0;
       }
 
-      /* رقم تسلسلي توثيقي هندسي */
       .dossier-number {
         font-size: 1.15rem;
         font-weight: 800;
@@ -275,7 +257,6 @@
         opacity: 0.5;
       }
 
-      /* الأزرار التفاعلية */
       .dossier-actions {
         display: flex;
         align-items: center;
@@ -304,7 +285,6 @@
         font-size: 0.95rem;
       }
 
-      /* زر العرض الأساسي بلون بحران الطيني */
       .btn-primary {
         background: var(--brand-clay);
         color: #FFFFFF;
@@ -318,7 +298,6 @@
         transform: translateY(-1px);
       }
 
-      /* زر التحميل الهادئ والمنسجم */
       .btn-outline {
         background: var(--brand-clay-soft);
         color: var(--text-heading);
@@ -333,7 +312,6 @@
         box-shadow: 0 4px 12px rgba(35, 22, 16, 0.15);
       }
 
-      /* تذييل الصفحة */
       .archive-footer {
         margin-top: 3.5rem;
         text-align: center;
@@ -349,7 +327,6 @@
         color: var(--brand-clay);
       }
 
-      /* التجاوب مع مختلف الشاشات */
       @media (max-width: 720px) {
         body {
           padding: 2rem 1rem 3rem;
@@ -411,7 +388,6 @@
   </head>
   <body>
     <div class="archive-container">
-      <!-- الترويسة والشعار بالخط الطباعي الفاخر (بدون صورة) -->
       <header class="brand-header">
         <div class="brand-hero-plate" title="برنامج بحران">
           <div class="brand-wordmark">بحران</div>
@@ -428,9 +404,7 @@
         </div>
       </header>
 
-      <!-- قائمة الملفات التوثيقية -->
       <main class="dossier-list">
-        <!-- مستند 01-->
         <article class="dossier-card">
           <div class="dossier-details">
             <div class="dossier-number" title="وثيقة رقم ٠١">٠١</div>
@@ -466,7 +440,6 @@
           </div>
         </article>
 
-        <!-- مستند 02-->
         <article class="dossier-card">
           <div class="dossier-details">
             <div class="dossier-number" title="وثيقة رقم ٠٢">٠٢</div>
@@ -502,7 +475,6 @@
           </div>
         </article>
 
-        <!-- مستند 03 -->
         <article class="dossier-card">
           <div class="dossier-details">
             <div class="dossier-number" title="وثيقة رقم ٠٣">٠٣</div>
@@ -538,7 +510,6 @@
           </div>
         </article>
 
-        <!-- مستند 04 -->
         <article class="dossier-card">
           <div class="dossier-details">
             <div class="dossier-number" title="وثيقة رقم ٠٤">٠٤</div>
@@ -574,7 +545,6 @@
           </div>
         </article>
 
-        <!-- مستند 05 -->
         <article class="dossier-card">
           <div class="dossier-details">
             <div class="dossier-number" title="وثيقة رقم ٠٥">٠٥</div>
@@ -609,29 +579,83 @@
             </a>
           </div>
         </article>
+
+        <article class="dossier-card">
+          <div class="dossier-details">
+            <div class="dossier-number" title="وثيقة رقم ٠٦">٠٦</div>
+            <div class="dossier-content">
+              <h2 class="dossier-title">مقابلة الشيخ خجسته</h2>
+              <div class="dossier-meta">
+                <span class="tag">برنامج بحران</span>
+                <span class="sep">•</span>
+                <span>تفريغ نصي كامل</span>
+                <span class="sep">•</span>
+                <span>صيغة PDF</span>
+              </div>
+            </div>
+          </div>
+          <div class="dossier-actions">
+            <a
+              href="https://docs.google.com/gview?embedded=1&url=https://github.com/pdf-vault/files/releases/download/v1/intereview_sheikh_khojasta_program_bahran.pdf"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fas fa-eye"></i>
+              <span>عرض</span>
+            </a>
+            <a
+              href="https://github.com/pdf-vault/files/releases/download/v1/intereview_sheikh_khojasta_program_bahran.pdf"
+              class="btn btn-outline"
+              download
+            >
+              <i class="fas fa-download"></i>
+              <span>تحميل</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="dossier-card">
+          <div class="dossier-details">
+            <div class="dossier-number" title="وثيقة رقم ٠٧">٠٧</div>
+            <div class="dossier-content">
+              <h2 class="dossier-title">مقابلة الأستاذ علي فايز</h2>
+              <div class="dossier-meta">
+                <span class="tag">برنامج بحران</span>
+                <span class="sep">•</span>
+                <span>تفريغ نصي كامل</span>
+                <span class="sep">•</span>
+                <span>صيغة PDF</span>
+              </div>
+            </div>
+          </div>
+          <div class="dossier-actions">
+            <a
+              href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_ali_fayez_program_bahran.pdf&embedded=true"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fas fa-eye"></i>
+              <span>عرض</span>
+            </a>
+            <a
+              href="https://github.com/pdf-vault/files/releases/download/v1/interview_ali_fayez_program_bahran.pdf"
+              class="btn btn-outline"
+              download
+            >
+              <i class="fas fa-download"></i>
+              <span>تحميل</span>
+            </a>
+          </div>
+        </article>
       </main>
 
-      <!-- تذييل الصفحة -->
       <footer class="archive-footer">
         <span>برنامج بحران</span>
         <span class="dot">◆</span>
         <span>الأرشيف الوثائقي للمقابلات</span>
       </footer>
     </div>
-    <!-- 
-  ==================================================================
-  مرجع الأرقام العربية (للنسخ السريع عند إضافة بطاقات جديدة):
-  
-  الأرقام الأساسية: 
-  ٠  ١  ٢  ٣  ٤  ٥  ٦  ٧  ٨  ٩
-  
-  ترقيم المستندات (خانة ثنائية):
-  ٠١  ٠٢  ٠٣  ٠٤  ٠٥  ٠٦  ٠٧  ٠٨  ٠٩  ١٠
-  
-  الأرقام التالية:
-  ١١  ١٢  ١٣  ١٤  ١٥  ١٦  ١٧  ١٨  ١٩  ٢٠
-  ٢١  ٢٢  ٢٣  ٢٤  ٢٥  ٢٦  ٢٧  ٢٨  ٢٩  ٣٠
-  ==================================================================
--->
   </body>
 </html>
