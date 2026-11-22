@@ -7,644 +7,742 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@500;600;700;800;900&family=Reem+Kufi:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <style>
       :root {
-        --brand-clay: #BA5424;
-        --brand-clay-dark: #9A3F15;
-        --brand-clay-soft: #F9F2EB;
-        --brand-clay-border: #E8D3C1;
-
-        --bg-canvas: #F7F2EC;
-        --bg-gradient: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F7F2EC 75%);
-        --surface-card: #FFFFFF;
-        --border-card: #EADBCE;
-        --border-card-hover: #D4B294;
-
-        --text-heading: #231610;
-        --text-body: #4A3A31;
-        --text-muted: #847266;
-
-        --shadow-card: 0 4px 18px rgba(35, 22, 16, 0.05), 0 1px 3px rgba(186, 84, 36, 0.04);
-        --shadow-hover: 0 16px 32px -8px rgba(60, 30, 15, 0.12), 0 4px 12px rgba(186, 84, 36, 0.1);
-        --radius-box: 14px;
-        --radius-btn: 10px;
-        --transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        --bg: #FAF9F6;
+        --surface: #FFFFFF;
+        --surface-hover: #FBF9F6;
+        --border: #E9E4DC;
+        --border-subtle: #F1EDE7;
+        --text-primary: #1C1815;
+        --text-secondary: #6B625B;
+        --text-muted: #9A9088;
+        --accent: #BA5424;
+        --accent-dark: #994017;
+        --accent-soft: #FBF3EE;
+        --accent-border: #F0DDD0;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
 
       body {
-        font-family: 'Alexandria', 'Noto Kufi Arabic', sans-serif;
-        background: var(--bg-gradient);
-        background-color: var(--bg-canvas);
-        color: var(--text-body);
+        font-family: 'Alexandria', sans-serif;
+        background-color: var(--bg);
+        color: var(--text-primary);
         min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 3.5rem 1.5rem;
+        padding: 4.5rem 1.5rem 3.5rem;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
       }
 
       .archive-container {
+        max-width: 760px;
         width: 100%;
-        max-width: 880px;
         margin: 0 auto;
       }
 
-      .brand-header {
-        text-align: center;
-        margin-bottom: 3.25rem;
+      .archive-header {
+        margin-bottom: 1.75rem;
       }
 
-      .brand-hero-plate {
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: #ECE0D2;
-        border: 2px solid #E1CEBD;
-        border-radius: 24px;
-        padding: 1.25rem 3.5rem 1.1rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 10px 25px -4px rgba(186, 84, 36, 0.16);
-        transition: var(--transition);
-        position: relative;
-      }
-
-      .brand-hero-plate:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 30px -4px rgba(186, 84, 36, 0.22);
-        border-color: var(--brand-clay);
-      }
-
-      .brand-wordmark {
-        font-family: 'Alexandria', 'Noto Kufi Arabic', 'Reem Kufi', sans-serif;
-        font-size: 3.8rem;
-        font-weight: 900;
-        color: var(--brand-clay);
-        line-height: 1;
-        letter-spacing: 0.02em;
-        text-shadow: 0 2px 10px rgba(186, 84, 36, 0.12);
-        user-select: none;
-      }
-
-      .brand-program-label {
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--brand-clay-dark);
-        letter-spacing: 0.35em;
-        margin-top: 0.35rem;
-        opacity: 0.85;
-      }
-
-      .archive-title {
-        font-size: 2.1rem;
-        font-weight: 800;
-        color: var(--text-heading);
-        letter-spacing: -0.02em;
-        line-height: 1.3;
-        margin-bottom: 0.35rem;
-      }
-
-      .archive-subtitle {
-        font-size: 1.05rem;
-        font-weight: 400;
-        color: var(--text-muted);
-        margin-bottom: 1.5rem;
-      }
-
-      .archive-ornament {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        max-width: 260px;
-        margin: 0 auto;
-      }
-
-      .archive-ornament .line {
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--brand-clay-border), transparent);
-      }
-
-      .archive-ornament .diamond {
-        width: 7px;
-        height: 7px;
-        background: var(--brand-clay);
-        transform: rotate(45deg);
-        border-radius: 1px;
-      }
-
-      .dossier-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-      }
-
-      .dossier-card {
-        background: var(--surface-card);
-        border: 1px solid var(--border-card);
-        border-radius: var(--radius-box);
-        padding: 1.35rem 1.75rem;
-        box-shadow: var(--shadow-card);
+      .header-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.5rem;
-        transition: var(--transition);
-        position: relative;
-        overflow: hidden;
+        gap: 1rem;
+        margin-bottom: 0.9rem;
       }
 
-      .dossier-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 4px;
-        background: var(--brand-clay);
-        transition: var(--transition);
-      }
-
-      .dossier-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-hover);
-        border-color: var(--border-card-hover);
-      }
-
-      .dossier-card:hover::before {
-        width: 6px;
-      }
-
-      .dossier-details {
-        display: flex;
+      .brand-lockup {
+        display: inline-flex;
         align-items: center;
-        gap: 1.25rem;
-        flex: 1;
-        min-width: 0;
+        gap: 0.5rem;
       }
 
-      .dossier-number {
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: var(--brand-clay);
-        background: var(--brand-clay-soft);
-        border: 1px solid var(--brand-clay-border);
-        width: 46px;
-        height: 46px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      .brand-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
         flex-shrink: 0;
-        transition: var(--transition);
       }
 
-      .dossier-card:hover .dossier-number {
-        background: var(--brand-clay);
-        color: #FFFFFF;
-        border-color: var(--brand-clay);
-      }
-
-      .dossier-content {
-        min-width: 0;
-      }
-
-      .dossier-title {
-        font-size: 1.18rem;
+      .brand-name {
+        font-size: 1.15rem;
         font-weight: 700;
-        color: var(--text-heading);
-        line-height: 1.35;
-        margin-bottom: 0.25rem;
-        transition: var(--transition);
+        color: var(--accent);
       }
 
-      .dossier-card:hover .dossier-title {
-        color: var(--brand-clay);
+      .brand-sep {
+        font-size: 0.85rem;
+        color: var(--border);
+        user-select: none;
       }
 
-      .dossier-meta {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        font-size: 0.84rem;
+      .brand-label {
+        font-size: 0.85rem;
         color: var(--text-muted);
         font-weight: 500;
       }
 
-      .dossier-meta .tag {
-        color: var(--brand-clay);
-        font-weight: 600;
+      .doc-count {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        background: #F2EEE8;
+        padding: 0.28rem 0.72rem;
+        border-radius: 999px;
+        font-weight: 500;
+        white-space: nowrap;
       }
 
-      .dossier-meta .sep {
-        opacity: 0.5;
+      .archive-title {
+        font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
+        line-height: 1.25;
       }
 
-      .dossier-actions {
+      .archive-subtitle {
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+        margin-top: 0.45rem;
+      }
+
+      .archive-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(28, 24, 21, 0.03);
+      }
+
+      .doc-row {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding: 1.15rem 1.4rem;
+        transition: background-color 0.18s ease;
+      }
+
+      .doc-row + .doc-row {
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .doc-row:hover {
+        background-color: var(--surface-hover);
+      }
+
+      .doc-info {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .doc-index {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        min-width: 1.4rem;
+        flex-shrink: 0;
+        transition: color 0.18s ease;
+      }
+
+      .doc-row:hover .doc-index {
+        color: var(--accent);
+      }
+
+      .doc-text {
+        min-width: 0;
+      }
+
+      .doc-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        line-height: 1.45;
+      }
+
+      .doc-meta {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        display: block;
+        margin-top: 0.15rem;
+      }
+
+      .doc-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
         flex-shrink: 0;
       }
 
       .btn {
-        text-decoration: none;
-        padding: 0.62rem 1.4rem;
-        border-radius: var(--radius-btn);
-        font-family: inherit;
-        font-size: 0.92rem;
-        font-weight: 600;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
-        cursor: pointer;
-        transition: var(--transition);
+        gap: 0.42rem;
+        text-decoration: none;
+        font-family: inherit;
+        padding: 0.48rem 0.95rem;
+        border-radius: 9px;
+        font-size: 0.85rem;
+        font-weight: 500;
         white-space: nowrap;
-        border: 1.5px solid transparent;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
       }
 
-      .btn i {
-        font-size: 0.95rem;
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
 
-      .btn-primary {
-        background: var(--brand-clay);
+      .btn-view {
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border: 1px solid var(--accent-border);
+      }
+
+      .btn-view:hover {
+        background: var(--accent);
         color: #FFFFFF;
-        box-shadow: 0 4px 12px rgba(186, 84, 36, 0.22);
+        border-color: var(--accent);
       }
 
-      .btn-primary:hover {
-        background: var(--brand-clay-dark);
-        border-color: var(--brand-clay-dark);
-        box-shadow: 0 6px 16px rgba(186, 84, 36, 0.32);
-        transform: translateY(-1px);
+      .btn-download {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
       }
 
-      .btn-outline {
-        background: var(--brand-clay-soft);
-        color: var(--text-heading);
-        border-color: var(--brand-clay-border);
-      }
-
-      .btn-outline:hover {
-        background: var(--text-heading);
-        color: #FFFFFF;
-        border-color: var(--text-heading);
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(35, 22, 16, 0.15);
+      .btn-download:hover {
+        background: #F4F1EC;
+        color: var(--text-primary);
+        border-color: #D5CEC5;
       }
 
       .archive-footer {
-        margin-top: 3.5rem;
-        text-align: center;
-        font-size: 0.85rem;
-        color: var(--text-muted);
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border-subtle);
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: var(--text-muted);
       }
 
-      .archive-footer .dot {
-        color: var(--brand-clay);
-      }
-
-      @media (max-width: 720px) {
+      @media (max-width: 640px) {
         body {
-          padding: 2rem 1rem 3rem;
+          padding: 2.5rem 1rem;
         }
 
-        .brand-hero-plate {
-          padding: 1rem 2.25rem 0.9rem;
-        }
-
-        .brand-wordmark {
-          font-size: 3rem;
-        }
-
-        .archive-title {
-          font-size: 1.8rem;
-        }
-
-        .dossier-card {
+        .doc-row {
           flex-direction: column;
           align-items: stretch;
-          padding: 1.25rem;
-          gap: 1.15rem;
+          gap: 0.9rem;
+          padding: 1rem 1.1rem;
         }
 
-        .dossier-actions {
+        .doc-actions {
           width: 100%;
         }
 
         .btn {
           flex: 1;
+          padding: 0.62rem 0.9rem;
+        }
+
+        .archive-footer {
+          flex-direction: column;
+          gap: 0.35rem;
+          text-align: center;
         }
       }
 
-      @media (max-width: 440px) {
-        .brand-wordmark {
-          font-size: 2.6rem;
-        }
-
-        .archive-title {
-          font-size: 1.55rem;
-        }
-
-        .dossier-number {
-          width: 40px;
-          height: 40px;
-          font-size: 1rem;
-        }
-
-        .dossier-title {
-          font-size: 1.05rem;
-        }
-
-        .btn {
-          padding: 0.6rem 0.8rem;
-          font-size: 0.88rem;
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
         }
       }
     </style>
   </head>
   <body>
     <div class="archive-container">
-      <header class="brand-header">
-        <div class="brand-hero-plate" title="برنامج بحران">
-          <div class="brand-wordmark">بحران</div>
-          <div class="brand-program-label">بـرنـامـج</div>
+      <header class="archive-header">
+        <div class="header-top">
+          <div class="brand-lockup" title="برنامج بحران">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-name">بحران</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-label">برنامج</span>
+          </div>
+          <span class="doc-count">٨ مستندات</span>
         </div>
 
-        <h1 class="archive-title">مكتبة المستندات الرقمية</h1>
-        <p class="archive-subtitle">أرشيف المقابلات والوثائق الرسمية المفرغة</p>
-
-        <div class="archive-ornament">
-          <span class="line"></span>
-          <span class="diamond"></span>
-          <span class="line"></span>
-        </div>
+        <h1 class="archive-title">مكتبة المستندات</h1>
+        <p class="archive-subtitle">أرشيف المقابلات الرسمية المفرغة نصياً بصيغة PDF</p>
       </header>
 
-      <main class="dossier-list">
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠١">٠١</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة الشيخ حسين الديهي</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+      <main class="archive-list">
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠١</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة الشيخ حسين الديهي</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_sheikh_hussein_al_daihi_program_bahran.pdf&embedded=true"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/interview_sheikh_hussein_al_daihi_program_bahran.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
         </article>
 
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠٢">٠٢</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة د. السيد طاهر الموسوي</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٢</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة د. السيد طاهر الموسوي</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_dr_sayed_taher_al_mousawi_program_bahran.pdf&embedded=true"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/interview_dr_sayed_taher_al_mousawi_program_bahran.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
         </article>
 
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠٣">٠٣</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة الأستاذ باقر درويش</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٣</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة الأستاذ باقر درويش</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_baqer_darwish_program_bahran.pdf&embedded=true"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/interview_baqer_darwish_program_bahran.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
         </article>
 
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠٤">٠٤</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة السيد مرتضى السندي</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٤</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة السيد مرتضى السندي</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_dr_sayed_mortada_al_sanadi_program_bahran.pdf.pdf&embedded=true"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/interview_dr_sayed_mortada_al_sanadi_program_bahran.pdf.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
         </article>
 
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠٥">٠٥</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة الأستاذ عبدالغني الخنجر</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٥</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة الأستاذ عبدالغني الخنجر</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_khanjar_program_bahran.pdf&embedded=true"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/interview_khanjar_program_bahran.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
         </article>
 
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠٦">٠٦</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة الشيخ خجسته</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٦</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة الشيخ خجسته</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/gview?embedded=1&url=https://github.com/pdf-vault/files/releases/download/v1/intereview_sheikh_khojasta_program_bahran.pdf"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/intereview_sheikh_khojasta_program_bahran.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
         </article>
 
-        <article class="dossier-card">
-          <div class="dossier-details">
-            <div class="dossier-number" title="وثيقة رقم ٠٧">٠٧</div>
-            <div class="dossier-content">
-              <h2 class="dossier-title">مقابلة الأستاذ علي فايز</h2>
-              <div class="dossier-meta">
-                <span class="tag">برنامج بحران</span>
-                <span class="sep">•</span>
-                <span>تفريغ نصي كامل</span>
-                <span class="sep">•</span>
-                <span>صيغة PDF</span>
-              </div>
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٧</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة الأستاذ علي فايز</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
             </div>
           </div>
-          <div class="dossier-actions">
+          <div class="doc-actions">
             <a
               href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_ali_fayez_program_bahran.pdf&embedded=true"
-              class="btn btn-primary"
+              class="btn btn-view"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i class="fas fa-eye"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
               <span>عرض</span>
             </a>
             <a
               href="https://github.com/pdf-vault/files/releases/download/v1/interview_ali_fayez_program_bahran.pdf"
-              class="btn btn-outline"
+              class="btn btn-download"
               download
             >
-              <i class="fas fa-download"></i>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              <span>تحميل</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="doc-row">
+          <div class="doc-info">
+            <span class="doc-index">٠٨</span>
+            <div class="doc-text">
+              <h2 class="doc-title">مقابلة الأستاذ محمد سلمان</h2>
+              <span class="doc-meta">تفريغ نصي · PDF</span>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <a
+              href="https://docs.google.com/viewer?url=https://github.com/pdf-vault/files/releases/download/v1/interview_mohamed_salman_program_bahran.pdf&embedded=true"
+              class="btn btn-view"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>عرض</span>
+            </a>
+            <a
+              href="https://github.com/pdf-vault/files/releases/download/v1/interview_mohamed_salman_program_bahran.pdf"
+              class="btn btn-download"
+              download
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.75"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
               <span>تحميل</span>
             </a>
           </div>
@@ -653,7 +751,6 @@
 
       <footer class="archive-footer">
         <span>برنامج بحران</span>
-        <span class="dot">◆</span>
         <span>الأرشيف الوثائقي للمقابلات</span>
       </footer>
     </div>
